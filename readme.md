@@ -1,4 +1,4 @@
-#This is a personal project vibecoded with Claude (i am no programer whatsoever, i only do this bc of some personal projects i want to make)
+# This is a personal project vibecoded with Claude (i am no programer whatsoever, i only do this bc of some personal projects i want to make)
 
 with my little knowledge of the coding world, i would state this project is in aplha phase, because theres some features from the original deopt that has yet to work 100% propperly (mainly DXT5 texture conversion afaik).
 ... and some new features and maybe a ui overhaul to make this tool better to use for most users (planned).
