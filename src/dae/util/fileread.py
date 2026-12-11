@@ -11,8 +11,9 @@ class BBytesIO(BytesIO):
 		if string == None:
 			self.writeInt(0)
 		else:
-			self.write(pack("I", len(string)))
-			self.write(string.encode())
+			data = string.encode()
+			self.write(pack("I", len(data)))
+			self.write(data)
 
 class BinFile(BufferedReader):
 	def __init__(self, data:bytes):
