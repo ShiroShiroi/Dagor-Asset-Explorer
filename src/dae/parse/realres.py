@@ -1341,7 +1341,7 @@ class GeomNodeTree(RealResData, ModelContainer):
 				
 				name += b
 			
-			return name.decode("ascii")
+			return name.decode("utf-8", errors='ignore') #Force the use of UTF-8 encoding
 
 		def __init__(self, file:BinBlock, main:BinBlock, idx:int):
 			self.tm = self.readMatrix4x4(file)
@@ -2061,7 +2061,15 @@ class DynModel(RendInst):
 		for i in SafeRange(self, nameCnt):
 			next = nameCnt == i + 1 and -1 or readLong(file) - 0x20
 			
-			nameMap.append(nameMapData[prev:next].decode("utf-8").rstrip("\x00"),)
+			rawName = nameMapData[prev:next]
+			
+			try:
+				name = rawName.decode("utf-8")
+			except UnicodeDecodeError:
+				# Some node names are Windows-1251 (Cyrillic), e.g. 0xF1 = Cyrillic "s"
+				name = rawName.decode("cp1251", errors="replace")
+			
+			nameMap.append(name.rstrip("\x00"),)
 			
 			prev = next
 		
