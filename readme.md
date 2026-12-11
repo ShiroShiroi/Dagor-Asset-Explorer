@@ -10,7 +10,7 @@ A targeted fix for one suspected cause. Single-channel textures (ATI1/BC4) decod
 A mode conversion. Any image mode Pillow can't write as DDS is converted to RGBA before saving.
 A fallback. If a texture still fails, the console prints a warning with the reason and the export writes the original DDS for that texture instead of aborting.
 
-There's Also A fix/port for the Blender add-on to work with Blender 5.3 (as far as i've tested). but its still WIP and will be released soon this year or Q1 2027 because of some issues with the texture/shader import and armature bone positioning/rotation...
+## There's Also A fix/port for the Blender add-on to work with Blender 5.3 (as far as i've tested). but its still WIP and will be released soon this year or Q1 2027 because of some issues with the texture/shader import and armature bone positioning/rotation...
 
 # Dagor Asset Explorer
 
