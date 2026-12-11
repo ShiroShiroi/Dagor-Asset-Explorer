@@ -1,3 +1,17 @@
+#This is a personal project vibecoded with Claude (i am no programer whatsoever, i only do this bc of some personal projects i want to make)
+
+with my little knowledge of the coding world, i would state this project is in aplha phase, because theres some features from the original deopt that has yet to work 100% propperly (mainly DXT5 texture conversion afaik).
+... and some new features and maybe a ui overhaul to make this tool better to use for most users (planned).
+
+as for now the fixes/workarounds i have implemented is:
+- fix to support newer version of War Thunder's newer model format (cp1251 name decode & writeString byte length)
+- fixes/workarounds for DXT5 texture conversion:
+A targeted fix for one suspected cause. Single-channel textures (ATI1/BC4) decode as a one-channel image, and the old code then tried to split them into four channels. The patch converts them to RGBA first.
+A mode conversion. Any image mode Pillow can't write as DDS is converted to RGBA before saving.
+A fallback. If a texture still fails, the console prints a warning with the reason and the export writes the original DDS for that texture instead of aborting.
+
+There's Also A fix/port for the Blender add-on to work with Blender 5.3 (as far as i've tested). but its still WIP and will be released soon this year or Q1 2027 because of some issues with the texture/shader import and armature bone positioning/rotation...
+
 # Dagor Asset Explorer
 
 Dagor engine asset explorer and exporter coded in Python.
