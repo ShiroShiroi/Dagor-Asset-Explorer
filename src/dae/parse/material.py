@@ -701,23 +701,40 @@ class MaterialData(Terminable):
 			texType = None
 		
 		if texType is not None or forceConvert:
-			img = Image.open(BytesIO(data))
+			originalData = data
 
-			if texType is not None and texType != TEXTURE_GENERIC:
-				r, g, b, a = img.split()
+			try:
+				img = Image.open(BytesIO(data))
+				img.load()
+
+				if texType is not None and texType != TEXTURE_GENERIC:
+					# Single-channel formats (e.g. ATI1/BC4) decode as "L", which can't be split into RGBA
+					if img.mode != "RGBA":
+						img = img.convert("RGBA")
+
+					r, g, b, a = img.split()
+					img.close()
+
+					if texType == TEXTURE_MASKED:
+						img = Image.merge("RGBA", (r, g, b, invert(a)))
+					elif texType == TEXTURE_NORMAL:
+						whiteChannel = Image.new("L", img.size, 255)
+						img = Image.merge("RGBA", (a, g, whiteChannel, r))
+				
+				if img.mode not in ("RGB", "RGBA", "L", "LA"):
+					img = img.convert("RGBA")
+				
+				outBin = BytesIO()
+				img.save(outBin, format = "DDS")
+				data = outBin.getvalue()
+				outBin.close()
 				img.close()
-
-				if texType == TEXTURE_MASKED:
-					img = Image.merge("RGBA", (r, g, b, invert(a)))
-				elif texType == TEXTURE_NORMAL:
-					whiteChannel = Image.new("L", img.size, 255)
-					img = Image.merge("RGBA", (a, g, whiteChannel, r))
-			
-			outBin = BytesIO()
-			img.save(outBin, format = "DDS")
-			data = outBin.getvalue()
-			outBin.close()
-			img.close()
+			except Exception as e:
+				import traceback
+				log.log(f"Could not convert {texture} (type {texType}): {type(e).__name__}: {e}", LOG_WARN)
+				log.log(traceback.format_exc(), LOG_WARN)
+				log.log(f"Writing the original DDS for {texture} instead", LOG_WARN)
+				data = originalData
 		
 		return data, newName
 	
